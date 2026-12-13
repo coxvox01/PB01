@@ -1,0 +1,265 @@
+:root {
+  --bg: #f7f4ee;
+  --bg-top: #f3fbf5;
+  --surface: #ffffff;
+  --ink: #1c1a17;
+  --muted: #6b6560;
+  --line: rgba(28, 26, 23, 0.08);
+  --green: #147a3e;
+  --green-bright: #3ddc6a;
+  --green-deep: #2fcf5c;
+  --green-soft: #e5f8ea;
+  --shadow: 0 10px 28px rgba(28, 26, 23, 0.06);
+  --page: 480px;
+  --space: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(120% 42% at 50% -8%, var(--bg-top) 0%, var(--bg) 58%);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+button,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.page {
+  width: min(100%, var(--page));
+  margin: 0 auto;
+  padding: 28px var(--space) 48px;
+}
+
+.hero {
+  padding-top: 12px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-bottom: 18px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.hero h1 {
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 28px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green-bright);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--green-deep);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.topics {
+  margin-top: 48px;
+}
+
+.topics h2,
+.closing h2 {
+  font-size: 14px;
+  font-weight: 680;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.topic-list {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-card {
+  padding: 22px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.topic-index {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.topic-card h3 {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+
+.topic-kicker {
+  margin-top: 6px;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.topic-copy {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.closing {
+  margin-top: 36px;
+  padding: 28px 22px 24px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.closing p {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.closing .btn {
+  margin-top: 22px;
+}
+
+.footer {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.sticky-cta {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  padding: 12px var(--space) calc(12px + env(safe-area-inset-bottom));
+  background: rgba(247, 244, 238, 0.92);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.sticky-cta .btn {
+  width: min(100%, var(--page));
+  margin: 0 auto;
+}
+
+.sticky-cta[hidden] {
+  display: none;
+}
+
+body.has-sticky-cta {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+.js .topic-card {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.js .topic-card.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 720px) {
+  body {
+    background:
+      radial-gradient(70% 48% at 50% -12%, var(--bg-top) 0%, var(--bg) 62%);
+  }
+
+  .page {
+    padding-top: 56px;
+    padding-bottom: 72px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .topic-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}
