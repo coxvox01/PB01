@@ -1,4 +1,4 @@
-const COFFEE_CHAT_URL = ""; // 구글 폼 URL
+const COFFEE_CHAT_URL = "https://forms.gle/SojuwxkYhWf5uqBB9"; // 구글 폼 URL
 
 const coffeeChatButtons = document.querySelectorAll("[data-coffee-chat]");
 
